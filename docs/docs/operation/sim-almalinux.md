@@ -110,6 +110,15 @@ sim refresh
 
 On a standard SIM deployment, this is done automatically on a regular basis using a dedicated cron task (by default every day during the night).
 
+:::note[Important]
+
+The retrieval of the up to date components (i.e. the SIM itself and the instance templates) is done either:
+
+- Using the configured Git repositories that are automatically pulled by the `sim refresh` command
+- Using `tar.gz` local archives that **must** pe placed in the `$APPS_HOME/archives` folder **before** launching the `sim refresh` command
+
+:::
+
 #### List instances
 
 ```text
