@@ -45,8 +45,8 @@ Finally, `get_skill` is the contextualization tool: it loads a targeted prompt i
 | `count_records` | CRUD | Counts records for a business object with optional filters. |
 | `search_records` | CRUD | Searches records and returns JSON with `row_id` values. |
 | `create_records` | CRUD | Creates one or more records in a single call, with optional translations. |
-| `update_record` | CRUD | Updates an existing record by `row_id`. |
-| `delete_record` | CRUD | Deletes a record (irreversible). |
+| `update_record` | CRUD | Updates an existing record by `row_id`, with the same rules as the form: a read-only field or a record that cannot be updated is refused with an explicit error. |
+| `delete_record` | CRUD | Deletes a record (irreversible), with the same rules as the form: a record that cannot be deleted is refused. |
 | `call_action` | CRUD | Invokes a business logic action on an object or record. Prefer over manual field updates when an action exists. |
 | `get_skill` | Contextualization | Loads a targeted business prompt into the LLM's context based on the request type. |
 
@@ -93,10 +93,13 @@ Improving over time
 -------------------
 
 When an LLM handles a request, it either succeeds on the first try or requires several attempts.
-In the latter case, it is asked to write the skill itself for that type of request.
+In the latter case, once the task is done, the agent offers to write a skill for that type of request,
+or to improve the skill it used. It does so for every user allowed to write skills: designers,
+administrators, and the business users of the groups you open it to.
 The skill is then stored in McpPrompt and, once granted to the right groups (or made public),
 becomes immediately available for all similar requests going forward.
 The system therefore becomes more reliable the more it is used.
+See [Skills and static prompts](./write_skill.md), including how to let business users write their own skills.
 
 Built-in server configuration
 -----------------------------

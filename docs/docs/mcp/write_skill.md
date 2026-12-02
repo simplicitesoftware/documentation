@@ -88,6 +88,9 @@ to Public, nobody can use it.
   prompt public: only the visibility does.
 - If the permissions cannot be read at all, access to a restricted prompt is denied rather than
   granted.
+- A permission can also be marked **Updatable**: the business authors of that group can then
+  improve the skill (see [Letting business users write skills](#letting-business-users-write-skills)).
+  Without it, the group can only use the skill.
 
 :::note
 
@@ -145,6 +148,22 @@ Ordering
 | Static | Concatenation order into the server instructions, lowest first. Matters when one instruction needs to set context before another. |
 | Skill | Display order in the `get_skill("?")` catalog. Cosmetic. It has no effect on whether or when a skill gets loaded. |
 
+Skills provided by the platform
+----------
+
+The platform ships its own prompts, installed in the `McpServerUser` module and kept up to date
+at each startup:
+
+- the **static prompts** and the skills meant for every user (such as `CREATE_BUSINESS_SKILL`)
+  are installed on every instance;
+- the **designer skills** (objects, forms, code, state models…) are only installed when the
+  instance is in [development mode](../security.md#development-mode), like the designer tools
+  that they rely on.
+
+Their content is read-only: only their **Active** flag can be changed, and they cannot be
+deleted. To adapt one, write your own skill instead. You can still change the groups they are
+granted to.
+
 When to write a skill
 ------------
 
@@ -163,8 +182,10 @@ speculatively for tasks that have not yet caused friction.
 
 :::
 
-Deciding that a task cost too much back-and-forth is your call. Extracting the playbook is
-the agent's.
+When a task on the application's data took several turns, many tool calls or clarifications,
+the agent offers by itself to write a skill for it, or to improve the skill it used. It only
+does so for users allowed to write skills. Deciding whether the task is worth it is your call.
+Extracting the playbook is the agent's.
 
 How to write a skill
 ---------
@@ -173,15 +194,17 @@ Do not start from a blank page. Let the agent write the first draft.
 
 1. **Work the task through with the agent.** Give it the inputs, correct it, iterate until
    it actually succeeds.
-2. **Ask it to turn what it just did into a skill.** It will retrieve `CREATE_SKILL`, which
-   defines the record shape, the naming convention, and how to compile a successful run into
-   task-oriented steps.
+2. **Accept its offer, or ask it to turn what it just did into a skill.** It will retrieve
+   `CREATE_BUSINESS_SKILL`, which defines the record shape, the naming convention, and how to
+   compile a successful run into task-oriented steps. This skill covers tasks on the
+   application's data, not platform configuration.
 3. **Review the draft before you consider it final.** Check that the name is findable, the
    description matches how someone would actually phrase the request, and the steps reflect
    what really worked rather than what the agent tried first.
-4. **Decide who can use it.** The new skill is Restricted with no permission, so nobody can use
-   it yet: grant the groups that need it, or set it to Public. See
-   [Visibility and permissions](#visibility-and-permissions).
+4. **Decide who can use it.** A skill written by a designer is Restricted with no permission, so
+   nobody can use it yet: grant the groups that need it, or set it to Public. See
+   [Visibility and permissions](#visibility-and-permissions). A skill written by a business
+   author is granted to their group automatically.
 
 Writing the description
 ----------
@@ -209,6 +232,46 @@ else in the catalog.
 Names the operation, the vocabulary a user would type, and the gotcha that justified writing
 the skill in the first place.
 
+Letting business users write skills
+----------
+
+Business users can create and improve the skills of their own group, from the chat or from the
+application's screens. The agent then offers them to save a task that took several attempts, as
+it does for designers.
+
+### Setting it up
+
+1. **Choose the level.** Two groups of the MCP Server module carry the rights:
+
+   | Group | Rights on skills |
+   | --- | --- |
+   | `MCP_SKILL_AUTHOR` | Create and update (deactivating a skill is an update) |
+   | `MCP_SKILL_MANAGER` | Create, update and delete |
+
+2. **Include it in the business group with a profile**, never as a responsibility given directly
+   to a user. With scopes, only the responsibilities of the scope's groups stay active in the UI:
+   a direct responsibility on `MCP_SKILL_AUTHOR` would be silently ignored there.
+3. **Add the skills to the application's menu**: a menu entry for `McpPrompt` (Instructions IA) in
+   the application's domain. Do not grant the MCP Server domain to business groups: it also holds
+   the LLM configuration pages.
+4. **Check the owner group of each author.** A skill created by a business author belongs to the
+   one application group assigned to that user (directly, not through a profile). It is granted
+   to that group, read and update, and attached to its module. A user with several application
+   groups, or none, cannot create a skill.
+5. **Hand over existing skills if needed**: add or edit the permission of the group on the skill
+   and mark it **Updatable**.
+
+### What a business author can and cannot do
+
+- They only see the public skills and the skills granted to their groups, history included.
+- They write the name, the description, the content and the Active flag. The type (always a
+  skill, never a static prompt), the visibility (Restricted) and the module are set by the
+  platform and hidden from them.
+- They can only update or delete a skill granted to one of their groups as **Updatable**, and never
+  a skill provided by the platform.
+
+These rules apply whatever the channel: the screens, the chat, the MCP tools or the API.
+
 Troubleshooting
 ----------
 
@@ -221,3 +284,9 @@ Troubleshooting
 | Skill appears in the catalog but the agent never loads it | The description does not overlap with how requests are actually phrased. Rewrite it with the user's vocabulary. |
 | Edits to a static prompt have no effect | Static prompts compile at server startup. Restart, or move the content to a skill while iterating. |
 | Static prompt works for designers but not standard users | Instructions compile once per access profile, against the grant of whoever triggered that build. Set it to Public, or grant a group covering _every_ user of the standard profile, then restart. |
+| A designer skill is missing from the catalog | The instance is not in development mode: designer skills are only installed there. |
+| A business author has no skills entry in the menu | No menu entry for `McpPrompt` in the application's domain, or the group does not include `MCP_SKILL_AUTHOR` / `MCP_SKILL_MANAGER`. |
+| The author's rights apply in the chat but not in the screens | `MCP_SKILL_*` was given as a direct responsibility and is deactivated by the scope. Include it in the business group with a profile. |
+| "Several business groups of the user can own the prompt" / "No business group…" | The author has several application groups assigned directly, or none. Leave exactly one. |
+| "Prompt not granted for update" | The skill is not granted to the author's group as Updatable, or it is a skill provided by the platform. |
+| The agent never offers to save a skill | The user has no access to `CREATE_BUSINESS_SKILL` (not an author, or its permission is missing on an instance where it already existed). |
