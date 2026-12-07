@@ -102,7 +102,7 @@ on the public reverse proxy or load balancer, and the traffic between the nodes 
 If the API endpoint is not used, it **should** be disabled by setting the private system parameter `USE_API` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
-configuration or by a reverse proxy-level filtering).
+configuration or, better, by a reverse proxy-level filtering).
 
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
@@ -118,7 +118,7 @@ only be accessed from legitimate origins for these types of processes.
 When the I/O endpoint is not used, it **may** be disabled by setting the private system parameter `USE_IO` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker configuration
-or by a reverse proxy-level filtering).
+or, better, by a reverse proxy-level filtering).
 
 At minimum, the I/O tester page **should** be disabled by setting the private system parameter `USE_IO_TESTER` to `no`.
 
@@ -157,7 +157,7 @@ It is a variant of the corresponding module import/export features available on 
 If the Git endpoint is not used, it **should** be disabled by setting the private system parameter `USE_GIT` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered
-(e.g. by using the "whitelist" Docker configuration or by a reverse proxy-level filtering)
+(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
 
 ### Health-check
 
@@ -171,7 +171,7 @@ This is relevant to disable it completely if, for instance, the JMX services of 
 are used for platform monitoring.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
-configuration or by a reverse proxy-level filtering).
+configuration or, better, by a reverse proxy-level filtering).
 
 As of version 6, a platform hook allows you to customize the health check in order to adapt it to your requirement.
 
@@ -187,7 +187,7 @@ This page/service can also be disabled by setting the `USE_MAVEN` system paramet
 This is relevant on production instances where this development-oriented feature is useless.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered
-(e.g. by using the "whitelist" Docker configuration or by a reverse proxy-level filtering)
+(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
 
 :::info[Note]
 
