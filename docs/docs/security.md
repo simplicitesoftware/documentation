@@ -116,7 +116,6 @@ The I/O endpoint is dedicated for batch import/exports, including business modul
 only be accessed from legitimate origins for these types of processes.
 
 When the I/O endpoint is not used, it **may** be disabled by setting the private system parameter `USE_IO` to `no`.
-This change **must** be reversible because this endpoint may be needed for "rescue" system patching.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker configuration
 or by a reverse proxy-level filtering).
