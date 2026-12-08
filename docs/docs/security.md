@@ -124,15 +124,12 @@ At minimum, the I/O tester page **should** be disabled by setting the private sy
 
 For more information default on I/O authentication mechanisms, see [this document](/docs/integration/webservices/io-commandline).
 
-:::note[Note]
+:::note[Notes]
 
-For backward compatibility reasons (and for particular cases) the I/O and Git endpoints **also** use the legacy authentication
-method based on private system parameters named `EAI *` or, as of version 5, the `io.password` JVM argument or the `IO_PASSWORD` environment variable
+As of version 5 the `io.password` JVM argument or the `IO_PASSWORD` environment variable can also be used to authenticate calls to this endpoint
 which can contain either a plain text password (not recommended) or a non-salted hashed password using the configured hashing algorithm.
 
-If there is no good reason to keep it all the time, this authentication method **should** be inhibited (at least when not needed)
-by removing the corresponding system parameters, JVM argument or environment variable. Note that, as of minor version 5.1, it is not possible
-to use the user's password if it is requested to be changed.
+If there is no good reason to keep it all the time, this authentication method **should** be inhibited by removing the JVM argument or environment variable.
 
 :::
 

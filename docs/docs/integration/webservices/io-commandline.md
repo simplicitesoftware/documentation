@@ -36,10 +36,7 @@ to with the `<credentials>` placeholder in the rest of this document. Those cred
   - the user must not have a `FORCE_CHANGE_PASSWORD` flag (as it is the case for designer on a fresh install)
 - a dedicated I/O password
   - `-u designer:<password>` (works only for the **designer** user)
-  - passed as
-    - a JVM argument `io.password`
-    - an environment variable `IO_PASSWORD`
-    - [legacy/unsafe] a system parameter `EAI <login>`
+  - passed as a JVM argument `io.password` or an environment variable `IO_PASSWORD`
   - either in plain text, or hashed with the algorithm specified in `HASH_PASSWORD`
 - API access
   - `-H "X-Simplicite-Authorization: Bearer $TOKEN"`, cf [API auth](/docs/integration/webservices/services-auth) first

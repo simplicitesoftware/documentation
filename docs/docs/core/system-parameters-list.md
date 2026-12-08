@@ -508,20 +508,6 @@ Docusign private Key to connect API
 Domain relaxing (useful when integrating other applications from same domain with JavaScript interactions),
 setting it to "none" mean no explicit domain relaxing
 
-`EAI designer`
---------------
-
-> **Deprecated** as of version 5 for `designer` credentials, you **should** use
-> the `io.password` JVM argument or the `IO_PASSWORD` environment variable instead.
-
-### Default value
-
-`designer:designer`
-
-### Description
-
-EAI (I/O) user and password. Syntax: - code = `EAI <login>` - value = `<login>:<password>`
-
 `EMAIL_DEFAULT_SENDER`
 ----------------------
 
