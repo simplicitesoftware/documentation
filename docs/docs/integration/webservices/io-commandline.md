@@ -149,6 +149,8 @@ The standard formats are described [in this document](/docs/integration/webservi
 Others
 ------
 
+The following services are only available to the users having a responsibility on the `ADMIN` and/or `OPERATION` groups:
+
 ### Clear cache
 
 To flush server-side cache, the command is:
@@ -188,7 +190,17 @@ To force indexation to be (re)built, the command is:
 curl <credentials> --form service=buildindex <I/O URL>
 ```
 
+### Logs
+
+To retrieve the server logs, the command is:
+
+```text
+curl <credentials> --form service=logs <I/O URL>
+```
+
 ### Unit tests
+
+These unit tests service is only available to the users having a responsibility on the `ADMIN` group.
 
 To run all tests from a **test shared code**, the command is:
 
@@ -210,6 +222,7 @@ curl <credentials> --form service=unittests --form file=<import spec file> <I/O 
 ```
 
 :::note
+
 Some deprecated unit testing mechanisms can still be run although they **should**
 be refactored as **test shared code**.
 
@@ -232,11 +245,3 @@ curl <credentials> --form service=unittests --form process=<business process nam
 ```
 
 :::
-
-### Logs
-
-To retrieve the server logs, the command is:
-
-```text
-curl <credentials> --form service=logs <I/O URL>
-```

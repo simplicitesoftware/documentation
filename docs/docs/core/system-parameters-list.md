@@ -1758,17 +1758,6 @@ Optional custom URI mappings, e.g.
 
 yes/no Flag to display the about-box on objects
 
-`USE_API`
----------
-
-### Default value
-
-`yes`
-
-### Description
-
-Use API interface?
-
 `USE_SSE`
 ---------
 
@@ -1783,12 +1772,23 @@ Use Server-Side-Event services?
 - `yes`: allows to push messages from serveur to browser, HTTP Asynchronous GET must be available on server side.
 - `no`: when the infra does not support SSE protocol, it means that the UI will only use polling to refresh some components (badge/counters, usage lock...)
 
+`USE_API`
+---------
+
+### Default value
+
+`yes` up to version 6, `no` as of version 7
+
+### Description
+
+Use API interface?
+
 `USE_API_TESTER`
 ----------------
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1810,7 +1810,7 @@ Allows the user to scan QRCodes/Barcodes in the index search component
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1932,7 +1932,7 @@ Use GIT endpoint?
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1954,7 +1954,7 @@ yes/no Flag to activate the HTML editor
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
@@ -1965,7 +1965,7 @@ Use I/O endpoint?
 
 ### Default value
 
-`yes`
+`yes` up to version 6, `no` as of version 7
 
 ### Description
 
