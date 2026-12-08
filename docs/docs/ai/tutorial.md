@@ -1,14 +1,16 @@
 ---
-sidebar_position: 95
-title: Create a module with the MCP server
+sidebar_position: 60
+title: "Tutorial: build an application with AI"
 ---
 
-MCP Server Demo — Building InfraTrack
-======================================
+Build an application with AI: InfraTrack
+========================================
 
-:::note[Prerequisite]
+:::note[Prerequisites]
 
-[The MCP server is enabled **AND** the `McpServer` module is installed and configured](./Installation.md)
+- The AI features are [activated](./overview.md#activation) and your [LLM client is connected](./mcp-clients.md) to the instance
+- Your user is a designer, and the instance is in [development mode](../security.md#development-mode):
+  the tools and skills used to build an application are only available there
 
 :::
 
@@ -81,8 +83,6 @@ The LLM explains why these frameworks are not relevant here, consistent answer o
 ```text
 Le pivot me convient, génère le module dans Simplicité.
 ```
-
-Explication plus en détail du format pivot.
 
 ⏱ ~4 min
 
@@ -164,11 +164,9 @@ Empêche de passer une application à "Arrêtée" si elle est encore déployée 
 
 ⏱ ~2 min
 
-:::
-
 :::tip[Expected result]
 
-*The Application object's hook blocks the transition to "Arrêtée" when servers are still linked.
+The Application object's hook blocks the transition to "Arrêtée" when servers are still linked.
 The error message includes the number of servers involved.
 
 :::
@@ -223,7 +221,8 @@ Crée une homepage avec les applications en développements, les sauvegardes des
 12\. Answer business questions
 -------------------------------
 
-Once the app is built, the MCP server can answer business questions directly from the chat.
+Once the app is built, the MCP server can answer business questions directly from the chat,
+in your LLM client or in the [built-in chatbot](./chatbot.md).
 
 ````markdown
 Quel serveur héberge le plus d'applications en production ?
