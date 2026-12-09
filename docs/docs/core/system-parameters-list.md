@@ -1783,7 +1783,7 @@ Use Server-Side-Event services?
 
 Use the API endpoint?
 
-`USE_API_LOGIN`
+`API_LOGIN_MODE`
 ---------------
 
 ### Default value
@@ -1792,7 +1792,7 @@ Use the API endpoint?
 
 ### Description
 
-Use the API login?
+API login mode: `yes`, `or` or `restricted` to webservices only users.
 
 `USE_API_TESTER`
 ----------------
