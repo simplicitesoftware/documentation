@@ -104,6 +104,9 @@ If the API endpoint is not used, it **should** be disabled by setting the privat
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
 configuration or, better, by a reverse proxy-level filtering).
 
+If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
+the API login **should** be disabled by setting the private system parameter `USE_API_LOGIN` to `no`.
+
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
 For more information on default API authentication mechanisms, see [this document](/docs/integration/webservices/services-auth).
