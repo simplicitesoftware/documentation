@@ -199,6 +199,22 @@ Consider disabling the inclusion of the `manifest.json` to the pages of the gene
 As a matter of fact, due to the absence of the session ID cookie by some web browsers when downloading this manifest file, the session ID is passed
 in the URL which makes it more visible than as a cookie (e.g; in an access log).
 
+### Raw data service
+
+The instance exposes a raw data service typically to retrieve raw-formatted from external Office tools.
+
+Although it does not grant additional access compared to other types of API/UI services,
+if it not used it **should** be disabled by setting the `USE_RAW` system parameter to `no`.
+As of major version 7 it is disabled by default.
+
+### Recycle bin directory
+
+The documents attached to business data are not physically deleted but copied to the recycle bin directory (in order to be able to restore them if needed).
+This recycle bin is also used to quarantine orphan documents.
+
+If no potential restoration is needed its location **should** be changed using the `RECYCLEBIN_DIR` system parameter
+to a "null" directory (e.g. `/dev/null`) or, as of version 7, simply disabled by using the `none` value.
+
 Securing your application's configuration and custom code
 ---------------------------------------------------------
 

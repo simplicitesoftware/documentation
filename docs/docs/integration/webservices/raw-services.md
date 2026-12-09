@@ -17,19 +17,23 @@ The authentication mechanisms available on this API endpoint are described in [t
 the credentials that needs to be passed to the calls are noted `<credentials>`.
 
 :::warning
+
 Never use the **public UI endpoint** instead of the API endpoint: the public UI endpoint
 is a stateful UI endpoint that is **only** supposed to be used by the non authenticated pages of the generic UI.
 It does not have the scalability and performance of the API endpoint.
 In other word using the public UI endpoint for services purposes is an **absolute anti-pattern**.
+
 :::
 
 The calls examples are given using the `curl` command line tool
 (that can easily be transposed to any HTTP client tool or API).
 
 :::note
+
 In legacy versions 3.x the `-b cookies.txt -c cookies.txt` parameters of the `curl` calls below are **required**
 as they allow to re-use the same server session (identified by the `JSESSIONID` cookie).
 In versions 4.0+ a technical session is used to avoid taking care of the session cookie.
+
 :::
 
 For an application deployed on `/myapp`, the base URL of the raw data services endpoint is:
@@ -43,8 +47,10 @@ Please refer to [this document](/docs/integration/webservices/services-auth) for
 It will be noted `<base URL>` in the rest of the document.
 
 :::note
+
 In production the services endpoint's URL should be restricted only to allowed origins
 e.g. using URL filtering based on request's origin IP address or similar approaches.
+
 :::
 
 Scalability and performances
@@ -88,9 +94,11 @@ curl -u <login>[:<password>] "<base URL>/data?lov=LANG"
 Typical usage of raw data services is to configure traditional external datasources in Microsoft Excel&reg;.
 
 :::note
+
 In recent Excel versions (Office 2016+) a much better approach is to use the **PowerQuery** tool
 (which is now provided by default with Excel) and the REST services.
 See dedicated section in [this document](/docs/misc/excel) for details.
+
 :::
 
 ### Usage in Google Spreadsheets&reg;
