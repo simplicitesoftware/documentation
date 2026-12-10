@@ -199,12 +199,26 @@ Consider disabling the inclusion of the `manifest.json` to the pages of the gene
 As a matter of fact, due to the absence of the session ID cookie by some web browsers when downloading this manifest file, the session ID is passed
 in the URL which makes it more visible than as a cookie (e.g; in an access log).
 
-### Raw data service
+### Raw data services
 
-The instance exposes a raw data service typically to retrieve raw-formatted from external Office tools.
+The instance exposes raw data services typically to retrieve raw-formatted from external Office tools.
 
 Although it does not grant additional access compared to other types of API/UI services,
-if it not used it **should** be disabled by setting the `USE_RAW` system parameter to `no`.
+if it not used it **should** be disabled by setting the `USE_RAW_SERVICES` system parameter to `no`.
+As of major version 7 it is disabled by default.
+
+### Legacy SOAP data services
+
+The instance exposes the **legacy** SOAP services.
+
+:::warning
+
+These SOAP services are deprecated as of major version 7.
+
+:::
+
+Although it does not grant additional access compared to other types of API/UI services,
+if it not used it **should** be disabled by setting the `USE_SOAP_SERVICES` system parameter to `no`.
 As of major version 7 it is disabled by default.
 
 ### Recycle bin directory
