@@ -13,6 +13,7 @@ and the assistant answers from the application's data, or changes it, with the t
 - It asks the user **before using a tool**, unless the user decides otherwise.
 - It uses the **LLM provider of your choice**, with your own API key.
 - It follows the [skills](./skills.md) of the application.
+- It keeps the **conversations** of each user, who can resume them later.
 
 ![Conversation with the chatbot](./img/chatbot/conversation.png)
 
@@ -64,14 +65,48 @@ The assistant uses the labels of the application in the user's language. A missi
 Using the chatbot
 -----------------
 
+When the chatbot opens, the focus is on the message input.
 Type a message and press <kbd>Enter</kbd> to send it, or <kbd>Shift</kbd> + <kbd>Enter</kbd> to add a line.
 The **+** button gives access to the other actions: add an image, take a photo, and open the settings.
 
 ![Actions and context of the conversation](./img/chatbot/options.png)
 
-An image is sent with its message only: describe what matters in it if you want to refer to it later in the conversation.
+An image is sent with its message only, and is not kept in the conversation: describe what matters in it if you want to refer
+to it later.
 
-Each time the chatbot is opened, a new conversation starts.
+### Conversations
+
+The conversations are saved: the button at the top left of the chatbot opens the **history** of your conversations,
+the last used first.
+
+- **New conversation**, at the top of the history, starts a new one. It is saved with its first message, and its title is the beginning of this message.
+- A click on a conversation **resumes** it: its messages are displayed again, and the assistant remembers the whole conversation.
+- The pen and the bin of a conversation **rename** or **delete** it. A deleted conversation cannot be restored.
+
+When the chatbot is narrow, the history is displayed above the messages and closes once a conversation is chosen.
+It also closes with a click outside of it.
+
+A resumed conversation displays:
+
+- the messages and the answers, and the answers that were stopped or that failed;
+- the tools proposed by the assistant, with your answer: accepted, refused, or not answered when you sent another message instead.
+  The results of the tools are not displayed;
+- the place where it was [compacted](#conversation-context).
+
+If the conversation ended on tools waiting for your answer, you can still accept or refuse them, and the assistant continues.
+The tools set to **Always** in the [settings](#settings-and-tool-permissions) are asked too: resuming a conversation never runs a tool by itself.
+
+The conversations are deleted automatically after a period without new message, see [Data and privacy](#data-and-privacy).
+
+### Using the keyboard
+
+The chatbot can be used without a mouse. The tab order is: the message input, the **+** button, the context, **Send**, then the button of the history.
+
+- Opening the history puts the focus on **New conversation**. The next <kbd>Tab</kbd> goes to the list of the conversations:
+  <kbd>↑</kbd> and <kbd>↓</kbd> move from one conversation to another, <kbd>Home</kbd> and <kbd>End</kbd> to the first and the last one,
+  and <kbd>Tab</kbd> reaches the rename and delete buttons of the current one.
+- When the history is displayed above the messages, <kbd>Esc</kbd> closes it and puts the focus back on its button.
+- The chatbot is a landmark named _AI assistant_, and the title of the conversation is a heading.
 
 ### Accepting or refusing a tool
 
@@ -123,7 +158,8 @@ The whole conversation is sent to the model with each message. The longer it is,
 The pie chart button displays its size, the model, and the tokens used by the last answer.
 
 A long conversation can be **compacted**: the assistant replaces the previous messages by a summary and continues from it.
-The messages stay displayed, but the details missing from the summary are lost for the assistant.
+The messages stay displayed, also when the conversation is resumed later, with a mark where the compaction took place.
+The details missing from the summary are lost for the assistant.
 
 - **Manually**, with the button of the context panel.
 - **Automatically**, after an answer, when the conversation reaches 80% of the
@@ -144,7 +180,14 @@ Data and privacy
 
 - The messages, the images and the **results of the tools** (so the data of the application read by the assistant) are sent to the LLM provider.
   Check its terms of use, in particular the data retention and the use of your data to train models.
-- The text of the conversations and the results of the tools are also stored on the instance, in a parameter of the user.
+- The conversations are also stored on the instance: the text of the messages, the tools used with their parameters and their results.
+  The images are not stored.
+- Each user only sees their own conversations, administrators included.
+- A user deletes their conversations from the history of the chatbot. Deleting a user also deletes their conversations.
+- The conversations without new message for **90 days** are deleted every night by the `PruneAIConversations`
+  [cron job](/make/settings/cron-table). The period is set by the `PRUNE_AI_CHAT_DEPTH`
+  [system parameter](/make/ai/chatbot#system-parameters): a number of days, `0` to keep the conversations.
+  Set it according to your data retention policy (GDPR).
 
 Troubleshooting
 ---------------
@@ -160,3 +203,5 @@ Troubleshooting
 | The answers are truncated | **Max token** is too low. |
 | The assistant says that it cannot access some data | The user has no right on it: the assistant has the same rights. |
 | The assistant never uses the tools | The model does not support tool calls, or the tools are **Forbidden** in the settings. |
+| A conversation is missing from the history | It was deleted, by the user or after the retention period (`PRUNE_AI_CHAT_DEPTH`). |
+| A conversation is not saved | Check the server logs for "Unable to store the messages": the chatbot still answers, but the messages are not kept. |
