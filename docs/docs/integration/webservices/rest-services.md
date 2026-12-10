@@ -361,5 +361,7 @@ http[s]://<host[:<port>]>/myapp/api/tester
 ```
 
 :::info
-This page can be inhibited in production by using the `USE_API_TESTER` system parameter to `no`.
+
+If not used, this page should be inhibited in production by setting the `USE_API_TESTER` system parameter to `no`.
+
 :::

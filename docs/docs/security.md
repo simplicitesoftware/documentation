@@ -104,6 +104,9 @@ If the API endpoint is not used, it **should** be disabled by setting the privat
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
 configuration or, better, by a reverse proxy-level filtering).
 
+If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
+the API login **should** be disabled by setting the private system parameter `APi_LOGIN_MODE` to `no`.
+
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
 For more information on default API authentication mechanisms, see [this document](/docs/integration/webservices/services-auth).
@@ -195,6 +198,22 @@ This 3rd party components list is anyway public on the [platform technical docum
 Consider disabling the inclusion of the `manifest.json` to the pages of the generic UI using the `USE_MANIFEST` system parameter.
 As a matter of fact, due to the absence of the session ID cookie by some web browsers when downloading this manifest file, the session ID is passed
 in the URL which makes it more visible than as a cookie (e.g; in an access log).
+
+### Raw data service
+
+The instance exposes a raw data service typically to retrieve raw-formatted from external Office tools.
+
+Although it does not grant additional access compared to other types of API/UI services,
+if it not used it **should** be disabled by setting the `USE_RAW` system parameter to `no`.
+As of major version 7 it is disabled by default.
+
+### Recycle bin directory
+
+The documents attached to business data are not physically deleted but copied to the recycle bin directory (in order to be able to restore them if needed).
+This recycle bin is also used to quarantine orphan documents.
+
+If no potential restoration is needed its location **should** be changed using the `RECYCLEBIN_DIR` system parameter
+to a "null" directory (e.g. `/dev/null`) or, as of version 7, simply disabled by using the `none` value.
 
 Securing your application's configuration and custom code
 ---------------------------------------------------------

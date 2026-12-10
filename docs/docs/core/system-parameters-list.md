@@ -1794,7 +1794,18 @@ Use Server-Side-Event services?
 
 ### Description
 
-Use API interface?
+Use the API endpoint?
+
+`API_LOGIN_MODE`
+---------------
+
+### Default value
+
+`yes` up to version 6, `no` as of version 7
+
+### Description
+
+API login mode: `yes`, `or` or `restricted` to webservices only users.
 
 `USE_API_TESTER`
 ----------------
@@ -1805,7 +1816,7 @@ Use API interface?
 
 ### Description
 
-Use API tester page?
+Use the API tester page?
 
 `USE_INDEX_SEARCH_SCANNER`
 --------------------------
@@ -1938,7 +1949,7 @@ Use fulltext indexes for object and document index searches
 
 ### Description
 
-Use GIT endpoint?
+Use the Git interface?
 
 `USE_HEALTH`
 ------------
@@ -1971,7 +1982,7 @@ yes/no Flag to activate the HTML editor
 
 ### Description
 
-Use I/O endpoint?
+Use the I/O endpoint?
 
 `USE_IO_TESTER`
 ---------------
@@ -1982,7 +1993,7 @@ Use I/O endpoint?
 
 ### Description
 
-Use I/O tester page?
+Use the I/O tester page?
 
 `USE_LANGS`
 -----------
@@ -2004,7 +2015,7 @@ yes/no flag to allow user to change language on UI (since 6.1.14)
 
 ### Description
 
-Use Maven registry?
+Use the Maven registry?
 
 `USE_OBJECT_PREFS`
 ------------------
