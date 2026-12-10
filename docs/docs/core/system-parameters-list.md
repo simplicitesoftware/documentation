@@ -1346,6 +1346,19 @@ Supported values:
 
 Root directory of the project. Relative or absolute path or default to use project name.
 
+`PRUNE_AI_CHAT_DEPTH`
+---------------------
+
+### Default value
+
+`-90`
+
+### Description
+
+Retention period of the conversations of the [AI chatbot](/docs/ai/chatbot#data-and-privacy): number of days after the last message
+(the sign is ignored), `0` to keep the conversations. The older conversations are deleted every night by the `PruneAIConversations` cron job.
+Since version 7.0.
+
 `PRUNE_JOBS_DEPTH`
 ------------------
 

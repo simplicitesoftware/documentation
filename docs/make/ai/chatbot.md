@@ -22,7 +22,14 @@ Configuration items
 | `AIChatBot` | [External object](/make/userinterface/externalobjects/basic) | Page of the chatbot, to add to the menu of an application |
 | `OpenChat` | [Shortcut](/make/userinterface/shortcuts) | Opens the chatbot next to the current page |
 | `AIMcpClientApi` | External object | Service called by the page, required to use the chatbot |
-| `AI_CLT_USER` | [Group](/make/usersrights/groups) | Grants the three items above, see [Giving access to the users](/docs/ai/chatbot#giving-access-to-the-users) |
+| `AIConversation` | [Business object](/make/businessobjects/business-objects) | Conversations of the users: owner, title, date of the last message, optional record |
+| `AIMessage` | Business object | Messages of a conversation, written by the chatbot only |
+| `PruneAIConversations` | [Cron job](/make/settings/cron-table) | Deletes the old conversations every night, see `PRUNE_AI_CHAT_DEPTH` |
+| `AI_CLT_USER` | [Group](/make/usersrights/groups) | Grants the items above, see [Giving access to the users](/docs/ai/chatbot#giving-access-to-the-users) |
+
+Each user only reads their own conversations and messages, administrators included.
+A user can rename and delete their conversations; the messages are written by the chatbot only.
+The conversations are listed, opened and deleted from [the history of the chatbot](/docs/ai/chatbot#conversations): the objects are not in the menu.
 
 System parameters
 -----------------
@@ -33,6 +40,7 @@ System parameters
 | `AI_API_PARAM` | [LLM configurations](/make/ai/llm-configuration#advanced-configuration) |
 | `AI_API_PROVIDER` | Default provider, can be overridden by each user in the settings of the chatbot |
 | `AI_MUTE_TOOLS` | [Executes the tools without asking](#executing-the-tools-without-asking) |
+| `PRUNE_AI_CHAT_DEPTH` | Retention period of the conversations: number of days after the last message (default `-90`, the sign is ignored), `0` to keep them. Read by the `PruneAIConversations` cron job |
 
 Messages
 --------
@@ -59,6 +67,26 @@ public Object display(Parameters params) {
 ```
 
 The users of this page also need the rights of the `AI_CLT_USER` group.
+
+The options of `$ui.displayAIChatBot`:
+
+| Option | Default | Role |
+| :--- | :--- | :--- |
+| `specialisation` | | Specialisation of the assistant |
+| `disclaimer` | Text `AI_DISCLAIMER_DATA` | Data disclaimer displayed above the messages (HTML) |
+| `conversation` | New ID | ID of the conversation |
+| `addImage`, `takePicture`, `speech` | `true` | Buttons to add an image, take a photo and dictate |
+| `conversations` | `true` | History of the conversations and title of the conversation. Set to `false` for a simple chat in your page |
+
+The last argument receives the chatbot once displayed. Without the history, you can start a new conversation with your own button:
+
+```javascript
+$ui.displayAIChatBot(ctn, { conversations: false }, bot => {
+	ctn.prepend($tools.button({ name: "myNewChat", label: "New chat", click: () => bot.newConversation() }));
+});
+```
+
+`bot.focus()` puts the focus on the message input. It is done when the chatbot is displayed in a visible container.
 
 Executing the tools without asking
 ----------------------------------
