@@ -227,7 +227,7 @@ The documents attached to business data are not physically deleted but copied to
 This recycle bin is also used to quarantine orphan documents.
 
 If no potential restoration is needed its location **should** be changed using the `RECYCLEBIN_DIR` system parameter
-to a "null" directory (e.g. `/dev/null`) or, as of version 7, simply disabled by using the `none` value.
+to a "null" directory (e.g. `/dev/null`) or, as of version 6, disabled by using the `none` value.
 
 Securing your application's configuration and custom code
 ---------------------------------------------------------
