@@ -538,8 +538,11 @@ all working directories are mounted as temporary filesystems volumes.
 This example needs to be adjusted to the particular case (e.g. by using persistent volumes instead of temporary volumes where needed, etc.)
 
 Standard Docker images are rebuilt regularly with an up-to-date system base OS, an up-to-date JVM, an up-to-date
-Tomcat server and the latest platform revision. Deployed containers **must** be updated using the latest Docker
-images on a regular basis.
+Tomcat server and the latest platform revision.
+
+All Tomcat files and directories including the webapp are read only, except the work directories that are writeable to the user running Tomcat.
+
+Deployed containers **must** be updated using the latest Docker images on a regular basis.
 
 And of course, system upgrades **must** also be applied on the host machine on a similar regular basis.
 
