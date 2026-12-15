@@ -454,7 +454,8 @@ JAR to the platform otherwise (e.g. by copying it into the `WEB-INF/lib` dir or 
 :::tip
 
 If you don't want to depend **only** on a JVM property for disabling the compilation capabilities of the platform
-you can **also** remove the compiler JAR (`WEB-INF/lib/ecj-<x.y.z>.jar`) from the webapp.
+you can **also** remove the compiler JAR (`WEB-INF/lib/ecj-<x.y.z>.jar`) from the webapp and its equivalent
+at Tomcat level (used by Tomcat to compile JSP pages, which is useless for Simplicité).
 
 Don't do it if the compilation is not disabled as described above.
 
