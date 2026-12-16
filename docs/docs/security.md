@@ -494,8 +494,15 @@ The same logic applies to the `LOG_SQL_SYSTEM` and `LOG_SQL_USER` system paramet
 
 #### Custom code linting and static analysis
 
-It is highly recommended to apply linting checks (Checkstyle for Java, ESLInt for Javascript and Stylelint for LESS/CSS)
-and static code analysis (e.g. using Sonar&reg;) on the module's custom code.
+It is highly recommended to apply code quality checks on the module's custom code
+
+1. code linting:
+
+   - Checkstyle for Java using Maven,
+   - ESLInt for Javascript using node.js
+   - Stylelint for LESS/CSS using node.js
+
+2. static code analysis using a dedicated solution like SonarQube.
 
 It can be pre-configured in the module's settings, e.g.
 
