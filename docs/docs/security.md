@@ -492,6 +492,35 @@ this might only be done, when needed and **very temporarily** for **very occasio
 The same logic applies to the `LOG_SQL_SYSTEM` and `LOG_SQL_USER` system parameters which traces all SQL requests in the logs
 (note that apart from obvious security reasons, these SQL-level traces are highly resources consuming and thus also have a very negative impact on performances).
 
+#### Custom code linting and static analysis
+
+It is highly recommended to apply linting checks (Checkstyle for Java, ESLInt for Javascript and Stylelint for LESS/CSS) 
+and static code analysis (e.g. using Sonar&reg;) on the module's custom code.
+
+It can be pre-configured in the module's settings, e.g.
+
+```json
+{
+  "maven": {
+      "eslint": true,
+      "stylelint": true,
+      "checkstyle": true,
+      "repositoryUrl": "public"
+  },
+  "sonar": {
+      "host.url": "<my Sonar server, e.g. https://sonarcloud.io>"
+  }
+  (...)
+}
+```
+
+And executed on a Git clone (or ZIP/tar.gz export) of the module (Maven and node must be installed):
+
+- Checkstyle linting: `mvn checkstyle:check`
+- ESLint linting: `npm run eslint`
+- Stylelint linting: `npm run stylelint`
+- Sonar static code analysis: `mvn sonar:sonar` (Note: Sonar credentials must be set as environment variables, e.g. as `SONAR_TOKEN` for SonarCloud)
+
 Securing your infrastructure
 ----------------------------
 
