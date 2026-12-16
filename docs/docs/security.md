@@ -105,7 +105,8 @@ If it is only used from a limited set of origins, access to this endpoint **shou
 configuration or, better, by a reverse proxy-level filtering).
 
 If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
-the API login **should** be disabled by setting the private system parameter `APi_LOGIN_MODE` to `no`.
+the API login **should** be disabled by setting the private system parameter `API_LOGIN_MODE` to `no`.
+ANd if the API endpoint is supposed to be used only by users having the status "webservices only" the `API_LOGIN_MODE` should be set to `restricted`.
 
 At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
 
