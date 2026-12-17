@@ -25,7 +25,7 @@ To ensure security, it is thus **mandatory** to keep deployed instances up-to-da
 Platform variants
 -----------------
 
-The platform is, by default, packaged as 2 variants: full and light (an other more specific variants may be built on-demand).
+Up to version 6 the platform is, by default, packaged as 2 variants: "full" and "light" (an other more specific variants may be built on-demand).
 
 The difference between these variants is the number of included 3rd party libs, see the [platform technical documentation website](https://platform.simplicite.io/)
 to check which variant matches your requirement.
@@ -33,29 +33,38 @@ to check which variant matches your requirement.
 Docker images variants reflects the above variants and are also declined in JDK, JRE and JVM-less images in order to allow you to choose which Java VM
 matches your requirement.
 
+As of version 7 the platform is, by default, packaged as 2 variants: "standard" (equivalent scope of the "light" variant of previous versions)
+without development-oriented features and "devel" including development- oriented features.
+
 Securing application endpoints
 ------------------------------
 
 ### Introduction
 
-The Simplicité platform is designed to be secure, with nothing available without being explicitly granted.
-However, particular attention must be paid to the following aspects.
+The Simplicité platform is secure by design: no feature is available without being explicitly granted.
 
-There are 7 endpoints available on the Simplicité platform by default:
+Depending on versions some endpoints giving access to these features are enabled or disabled by default.
+A particular attention must be paid to the enabled endpoints.
 
-- the UI endpoint (/ui)
-- the API endpoint (/api)
-- the I/O endpoint (/io)
-- the Git endpoint (/git)
-- the health-check endpoint (/health)
-- the ping endpoint (/ping)
-- the Maven repository endpoint (/maven)
+There are several endpoints available on the Simplicité platform:
 
-All of them are secured either by the standard authentication mechanisms (Java server's auth modules, OAuth2/OpenIDConnect or SAML flows)
-that have been configured, except for the public features that are chosen to be exposed on the UI endpoint's public components (see below)
+- the UI endpoint (`/ui`), always enabled
+- the API endpoint (`/api`), enabled by default
+- the I/O endpoint (`/io`), enabled by default up to version 6, disabled by default as of version 7
+- the Git endpoint (`/git`), enabled by default
+- the health endpoint (`/health`), enabled by default up to version 6, disabled by default as of version 7
+- the ping endpoint (`/ping`), always enabled
+- the Maven repository endpoint (`/maven`), , enabled by default up to version 6, disabled by default as of version 7
 
-Locally stored passwords must be encrypted/hashed (see the `HASH_PASSWORD` system parameter) according to the local authentication configuration.
-A second authentication factor **should** be enabled: standard TOTP via email, SMS or authentication applications is available as of version 5.2.
+Some of them are secured by various authentication mechanisms (internal authentication using username and password or OAuth2/OpenIDConnect or SAML flows
+for the UI and API endpoint, username and password for the I/O and Git endpoints), some others are publicly accessible (health, ping and Maven endpoints).
+
+The UI and API endpoints can expose features that have been explicitly granted to be exposed publicly (none by default).
+
+Locally stored passwords must be encrypted/hashed (see the `HASH_PASSWORD` system parameter) and possibly salted according
+to the local authentication configuration.
+
+A second authentication factor **should** be enabled: standard TOTP via email, SMS or authentication applications.
 
 :::note[Note]
 
@@ -65,11 +74,12 @@ stored password even with a second authentication factor.
 :::
 
 In particular, the `designer` user's password **must** be hard to guess (this is also applicable to any user granted with advanced rights)
-and changed regularly.
+and changed regularly. A good approach is to use a long password (>32 characters).
 
 Enforcing a second authentication factor (2FA) **should** also be considered. Ideally using an authentication application (e.g. Google or Microsoft Authenticator).
 
-Alternatively, the `designer` user can be deactivated (or only some of its rights), at least when not used (but this may complicate delivery processes).
+Alternatively, the `designer` user can be deactivated (or only some of its rights), at least when not used.
+Not being able to use the `designer` user requires using importspec mechanism for automated business module imports at startup.
 
 ### UI endpoint
 
@@ -77,7 +87,63 @@ The UI endpoint has some public (non authenticated) components that may be used 
 
 Particular attention **must** be paid to what is granted to the `public` user (through its default `PUBLIC` group or any other group that is granted)
 
-### Node services (multiple-nodes deployments)
+### API endpoint
+
+If the API endpoint is not used, it **should** be disabled by setting the private system parameter `USE_API` to `no`.
+
+If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
+configuration or, better, by a reverse proxy-level filtering).
+
+If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
+the API login **should** be disabled by setting the private system parameter `API_LOGIN_MODE` to `no`.
+ANd if the API endpoint is supposed to be used only by users having the status "webservices only" the `API_LOGIN_MODE` should be set to `restricted`.
+
+At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`
+(which is the case by default as of version 7).
+
+For more information on default API authentication mechanisms, see [this document](/docs/integration/webservices/services-auth).
+
+### I/O endpoint
+
+Access to the I/O endpoint **must** be secured. As of major version 7 it is disabled by default.
+
+The I/O endpoint is dedicated for batch integration (data import/exports) and thus should only be accessed
+from legitimate origins for these types of processes.
+
+When the I/O endpoint is not used, it **may** be disabled by setting the private system parameter `USE_IO` to `no`.
+
+If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker configuration
+or, better, by a reverse proxy-level filtering).
+
+As of version 7, this endpoint is disabled by default.
+
+At minimum, the I/O tester page **should** be disabled by setting the private system parameter `USE_IO_TESTER` to `no`.
+(which is the case by default as of version 7).
+
+For more information default on I/O authentication mechanisms, see [this document](/docs/integration/webservices/io-commandline).
+
+:::note[Note]
+
+As of version 5 the `io.password` JVM argument or the `IO_PASSWORD` environment variable can also be used to authenticate calls to this endpoint
+which can contain either a plain text password (not recommended) or a non-salted hashed password using the configured hashing algorithm.
+
+Don't use it unless there is a good reason (e.g. if the deployment is a multiple-nodes deployment sharing the environment variable as I/O credentials).
+
+:::
+
+:::warning[Important]
+
+Before version 7, the I/O endpoint was needed by multiple-nodes deployments to allow propagating various application-wide events amongst nodes
+(e.g. clear cache). If not used for another purpose the endpoint **must** be secured to only allow traffic between nodes.
+
+As of version 7, the nodes use a dedicated node services endpoint `/peer` instead
+(see [node services](#node-services-for-multiple-nodes-deployments)):
+the I/O endpoint and its credentials are no more required between the nodes, and an I/O call from a node is logged as deprecated
+(e.g. a node not yet upgraded during a rolling upgrade).
+
+:::
+
+### Node services for multiple-nodes deployments
 
 As of version 7.0, the nodes of a cluster propagate the application-wide events amongst nodes (server-side events,
 clear cache, cron restart, sessions count) thru the dedicated technical endpoint `/peer`, without the I/O endpoint
@@ -97,68 +163,46 @@ The nodes call each other on their internal URLs (cluster endpoints), not thru t
 the `/peer` path **must** be open between the nodes (on their cluster endpoints) and **must** be blocked
 on the public reverse proxy or load balancer, and the traffic between the nodes **should** ideally use HTTPS in production.
 
-### API endpoint
-
-If the API endpoint is not used, it **should** be disabled by setting the private system parameter `USE_API` to `no`.
-
-If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker
-configuration or, better, by a reverse proxy-level filtering).
-
-If the API endpoint is only used for public APIs or using API tokens obtained otherwise (e.g. in the UI or from an external authentication provider),
-the API login **should** be disabled by setting the private system parameter `API_LOGIN_MODE` to `no`.
-ANd if the API endpoint is supposed to be used only by users having the status "webservices only" the `API_LOGIN_MODE` should be set to `restricted`.
-
-At minimum, the API tester page **should** be disabled by setting the private system parameter `USE_API_TESTER` to `no`.
-
-For more information on default API authentication mechanisms, see [this document](/docs/integration/webservices/services-auth).
-
-### I/O endpoint
-
-Access to the I/O endpoint **must** be secured. As of major version 7 it is disabled by default.
-
-The I/O endpoint is dedicated for batch import/exports, including business modules installations/upgrades and system upgrades and thus should
-only be accessed from legitimate origins for these types of processes.
-
-When the I/O endpoint is not used, it **may** be disabled by setting the private system parameter `USE_IO` to `no`.
-
-If it is only used from a limited set of origins, access to this endpoint **should** be filtered (e.g. by using the "whitelist" Docker configuration
-or, better, by a reverse proxy-level filtering).
-
-At minimum, the I/O tester page **should** be disabled by setting the private system parameter `USE_IO_TESTER` to `no`.
-
-For more information default on I/O authentication mechanisms, see [this document](/docs/integration/webservices/io-commandline).
-
-:::note[Notes]
-
-As of version 5 the `io.password` JVM argument or the `IO_PASSWORD` environment variable can also be used to authenticate calls to this endpoint
-which can contain either a plain text password (not recommended) or a non-salted hashed password using the configured hashing algorithm.
-
-If there is no good reason to keep it all the time, this authentication method **should** be inhibited by removing the JVM argument or environment variable.
-
-:::
-
-:::warning[Important]
-
-Before version 7.0, the I/O endpoint was needed for multiple-nodes deployments to allow propagating various application-wide events amongst nodes
-(e.g. clear cache). As of version 7.0, the nodes use the node services endpoint `/peer` instead (see [above](#node-services-multiple-nodes-deployments)):
-the I/O endpoint and its credentials are no more required between the nodes, and an I/O call from a node is logged as deprecated
-(e.g. a node not yet upgraded during a rolling upgrade).
-
-:::
-
 ### Git endpoint
 
 If the Git endpoint is used, its access **must** be secured.
 
-This Git endpoint is only supposed to be used for business modules installation/upgrades and thus should only be accessed
-from legitimate origins for these types of processes.
+This Git endpoint is only supposed to be used for business modules Git push/pull and thus should only be accessed
+from legitimate origins for these types of usage.
 
-It is a variant of the corresponding module import/export features available on the I/O endpoint.
+In production business modules installation/upgrades **should** rather use other import modes
+than Git pushes on this endpoint (importspec in particular).
 
-If the Git endpoint is not used, it **should** be disabled by setting the private system parameter `USE_GIT` to `no`.
+If the Git endpoint is not used, it **must** be disabled by setting the private system parameter `USE_GIT` to `no`.
 
 If it is only used from a limited set of origins, access to this endpoint **should** be filtered
 (e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
+
+:::note[Note]
+
+Disabling the Git endpoint does not prevent importing business modules from external Git repositories
+either from the UI or from the importspec mechanism.
+
+:::
+
+### Maven repository
+
+The instance exposes a Maven repository of the 3rd party Java components on the `/maven` URI.
+This is only relevant in development.
+
+In production, this Maven repository **should** be disabled by setting the `USE_MAVEN` system parameter to `no`.
+as this development-oriented feature is useless.
+
+If it is only used from a limited set of origins, access to this endpoint **should** be filtered
+(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
+
+As of version 7, this endpoint is forced disabled unless the platform is explicitly started in development mode.
+
+:::node[Note]
+
+This 3rd party components list is anyway public on the [platform technical documentation website](https://platform.simplicite.io/).
+
+:::
 
 ### Health-check
 
@@ -176,33 +220,20 @@ configuration or, better, by a reverse proxy-level filtering).
 
 As of version 6, a platform hook allows you to customize the health check in order to adapt it to your requirement.
 
-### Maven repository
+As of version 7, this page/service is disabled by default.
 
-The instance exposes a Maven repository of the 3rd party Java components on the `/maven` URI.
-This is only relevant in development.
+:::warning[Important]
 
-Access to this URI **should** be secured in production.
-As of version 7 its is disabled unless the platform is explicitly started in development mode.
-
-This page/service can also be disabled by setting the `USE_MAVEN` system parameter to `no`.
-This is relevant on production instances where this development-oriented feature is useless.
-
-If it is only used from a limited set of origins, access to this endpoint **should** be filtered
-(e.g. by using the "whitelist" Docker configuration or, better, by a reverse proxy-level filtering)
-
-:::info[Note]
-
-This 3rd party components list is anyway public on the [platform technical documentation website](https://platform.simplicite.io/).
+Despite of it historical name, the `/health` page/service **must** never be used for simple health check supervision,
+the appropriate URi tu use for efficient health check is `/ping` which does not give any information on the instance
+except that it is up and running.
 
 :::
 
-Consider disabling the inclusion of the `manifest.json` to the pages of the generic UI using the `USE_MANIFEST` system parameter.
-As a matter of fact, due to the absence of the session ID cookie by some web browsers when downloading this manifest file, the session ID is passed
-in the URL which makes it more visible than as a cookie (e.g; in an access log).
-
 ### Raw data services
 
-The instance exposes raw data services typically to retrieve raw-formatted from external Office tools.
+The instance exposes raw data services typically to retrieve raw-formatted from external Office tools
+(e.g. old Microsoft Excel versions).
 
 Although it does not grant additional access compared to other types of API/UI services,
 if it not used it **should** be disabled by setting the `USE_RAW_SERVICES` system parameter to `no`.
@@ -212,15 +243,15 @@ As of major version 7 it is disabled by default.
 
 The instance exposes the **legacy** SOAP services.
 
+Although it does not grant additional access compared to other types of API/UI services,
+if it not used it **should** be disabled by setting the `USE_SOAP_SERVICES` system parameter to `no`.
+As of major version 7 it is disabled by default.
+
 :::warning
 
 These SOAP services are deprecated as of major version 7.
 
 :::
-
-Although it does not grant additional access compared to other types of API/UI services,
-if it not used it **should** be disabled by setting the `USE_SOAP_SERVICES` system parameter to `no`.
-As of major version 7 it is disabled by default.
 
 ### Recycle bin directory
 
@@ -256,7 +287,7 @@ using environment variable substitution tags `[ENV:...]`.
 
 It is highly recommended to use these mechanisms for all secret/sensible pieces of data and credentials such as:
 usernames, passwords, secrets, encryption keys, URLs, ...
-(e.g. the cluster secret of a multiple-nodes deployment, see [node services](#node-services-multiple-nodes-deployments)).
+(e.g. the cluster secret of a multiple-nodes deployment, see [node services](#node-services-for-multiple-nodes-deployments)).
 
 ### Business object filtering
 
@@ -494,39 +525,31 @@ The same logic applies to the `LOG_SQL_SYSTEM` and `LOG_SQL_USER` system paramet
 
 #### Custom code linting and static analysis
 
-It is highly recommended to apply code quality checks on the module's custom code
-
-1. code linting:
-
-   - Checkstyle for Java using Maven,
-   - ESLInt for Javascript using node.js
-   - Stylelint for LESS/CSS using node.js
-
-2. static code analysis using a dedicated solution like SonarQube.
+It is highly recommended to apply static code analysis checks on the module's custom code using a dedicated solution like SonarQube.
 
 It can be pre-configured in the module's settings, e.g.
 
 ```json
 {
   "maven": {
-      "eslint": true,
-      "stylelint": true,
-      "checkstyle": true,
-      "repositoryUrl": "public"
+      "repositoryUrl": "public",
+      (...)
   },
   "sonar": {
-      "host.url": "<my Sonar server, e.g. https://sonarcloud.io>"
-  }
+      "host.url": "<my Sonar server, e.g. https://sonarcloud.io>",
+      (...)
+  },
   (...)
 }
 ```
 
-And executed on a Git clone (or ZIP/tar.gz export) of the module (Maven and node must be installed):
+And executed on a Git clone (or ZIP/tar.gz export) of the module (Maven must be installed):
 
-- Checkstyle linting: `mvn checkstyle:check`
-- ESLint linting: `npm run eslint`
-- Stylelint linting: `npm run stylelint`
-- Sonar static code analysis: `mvn sonar:sonar` (Note: Sonar credentials must be set as environment variables, e.g. as `SONAR_TOKEN` for SonarCloud)
+```bash
+mvn sonar:sonar
+```
+
+Note: Sonar credentials must be set as environment variables, e.g. as `SONAR_TOKEN` for SonarCloud
 
 Securing your infrastructure
 ----------------------------
