@@ -369,7 +369,7 @@ e.g. by mounting/copying externally built JARs in the `WEB-INF/lib` of the webap
 It is possible to set the overridden value of system parameters at startup by using
 `-e SYSPARAM_<system param name>=<overridden system param value>` environment variables.
 
-### Developer mode {#developer-mode}
+### Developer mode (`DEV_MODE`, devmode) {#developer-mode}
 
 If you plan to act as a developer on the container (e.g. use development-oriented features such as code formatting, etc.)
 you **must** add the `DEV_MODE` environment variable: `-e DEV_MODE=true`

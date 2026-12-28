@@ -438,7 +438,7 @@ A feature allows users to get information about other users using the same recor
 
 To avoid this usage data being available, it **should** be disabled by setting the private system parameter `USE_OBJECT_USAGE` to `no`.
 
-#### Development mode
+#### Development mode (`DEV_MODE`, devmode) {#development-mode}
 
 Some development-oriented features are disabled when the development mode is not enabled.
 The development mode can be disabled/enabled (disabled by default) by either the `platform.devmode` JVM property

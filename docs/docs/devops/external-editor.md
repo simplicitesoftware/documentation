@@ -34,7 +34,7 @@ is **optional**. It requires signing in to the app in the extension, but is usef
 push code directly to the instance. Detailed documentation is available in the marketplace's README.
 
 :::warning
-You must activate the `DEV_MODE` system parameter for this extension to work.
+You must enable the [development mode](../security.md#development-mode) for this extension to work.
 :::
 
 ![vscode tools](img/external-editor/vscode.png)

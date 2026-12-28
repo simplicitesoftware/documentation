@@ -77,7 +77,7 @@ For teams using VS Code, install the following extensions:
   allows pushing code directly to Simplicité instances
 
 :::warning
-You must activate the `DEV_MODE` system parameter for the Simplicité VSCode extension to work.
+You must enable the [development mode](../security.md#development-mode) for the Simplicité VSCode extension to work.
 :::
 
 ### Development Workflow with External Editors
