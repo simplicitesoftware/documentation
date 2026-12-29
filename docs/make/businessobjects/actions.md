@@ -44,3 +44,44 @@ Some actions may not be visible to users because they are only used by web servi
 A back action can be executed synchronously (the user waits for the end of the execution), asynchronously
 (executes on the calling object instance in an independent thread, without blocking the interface)
 or asynchronously independently (executes on an independent object instance in an independent thread, without blocking the interface).
+
+### Method of a back-end action
+
+The **Method** field holds the name of a **public** method of the object class. The name is case-sensitive.
+The platform accepts these signatures, in this order:
+
+| Signature | Usage |
+| --- | --- |
+| `public String myMethod(Action action)` | Gives access to the action and to its fields with `action.getConfirmField("name")` |
+| `public String myMethod(Action action, AsyncTracker tracker)` | Reports progress of a long action to the user interface |
+| `public String myMethod()` | When nothing is needed from the action |
+
+The returned text is displayed to the user (build it with `Message.formatInfo`, `Message.formatWarning` or `Message.formatError`).
+Return `null` to display nothing.
+
+:::warning
+
+If the method is not found, the user gets no error: the click has no effect and
+`Action method ... not found in object ...` is written to the system logs.
+
+:::
+
+The platform checks the object on save, not the business meaning of the action fields: check the values typed by the user
+(for instance, a quantity that must be positive) in the method, before changing anything.
+
+See [custom actions examples](/docs/core/codexamples/custom-actions-examples).
+
+Troubleshooting
+---------------
+
+The symptom tells where to look first.
+
+| Symptom | What to check |
+| --- | --- |
+| Nobody sees the button | The function: does it exist, on the right object? Is it granted, and is the grant enabled? |
+| Only some users see the button | Their groups, and the `isActionEnable` hook if the object implements it |
+| The button is on the list instead of the form (or the reverse) | The **Type** of the action |
+| The click does nothing | The system logs, then the **Method** name and the method visibility (`public`) |
+| A message is displayed but the data is unchanged | The method: is the record saved? |
+
+Clear the cache after changing an action, a function or a grant.

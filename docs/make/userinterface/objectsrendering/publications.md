@@ -37,21 +37,55 @@ Publications can be of three types, depending on the type of template used:
   This solution allows an infinite range of publications via the Java API. As a parameter to the method, a `PrintTemplate` object
   is passed which allows, for example, a dynamic file name to be calculated.
 
+### Settings to check
+
+- **Language**: a publication is only offered to users of its language. Create one publication per language
+  (same name, with its own translation), or use the `ANY` language.
+- **Usage**: whether the publication is available on a form, on lists, etc.
+- **Forced MIME type**: when the template or the method returns **text** (HTML for instance) and the forced type is **PDF**,
+  the platform converts the result to PDF. No code is needed.
+
+No specific grant is required: the publication follows the user's rights on the object.
+
+### Laying out a publication with Mustache
+
+To keep the layout out of the Java code, store an HTML [Mustache](https://mustache.github.io/) template in a resource
+of type HTML attached to the object, and fill it from the publication method:
+
+```Java
+public byte[] printStatement(PrintTemplate pt) throws IOException {
+	JSONObject data = new JSONObject()
+		.put("name", getFieldValue("cliName"));
+	// MYRESOURCE is the code of the HTML resource of the object
+	String html = MustacheTool.apply(this, "MYRESOURCE", data);
+	return HTMLToPDFTool.toPDF(html);
+}
+```
+
+Use `{{name}}`, which escapes the value, rather than `{{{name}}}`, which inserts it as raw HTML: data typed by users
+must not be interpreted as markup.
+
+:::note
+
+`MustacheTool.apply` does not throw an exception on a template error (unknown key, missing resource):
+the error message is returned in place of the page, and logged.
+
+:::
+
 ### Multiple records publications
 
 Most of the examples presented here are dummy cases. For your app, you'll need to be aware that the user might have selected a set of rows to export,
 all the rows, etc, so you might have to load corresponding rows doing the following:
 
 ```Java
-List<String[]> rows = new ArrayList();
+List<String[]> rows = new ArrayList<>();
 List<String> ids = getSelectedIds();
 if (!Tool.isEmpty(ids)) {
-	for (int k = 0; k < ids.size(); k++) {
-		if (select(ids.get(k))){
-			rows.add(getValues());
-		}else {
-			rows = search(false);
-		}
+	for (String id : ids) {
+		if (select(id))
+			rows.add(getValues().clone());
 	}
+} else {
+	rows = search(false);
 }
 ```

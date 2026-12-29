@@ -42,6 +42,21 @@ Configuration
 - Visible to other authorized users.
 - Useful for shared in views, dashboards.
   
+### Offering saved searches on an object
+
+The **Preset search** setting of the business object defines what users can do with saved searches.
+Check **Access on list** to let them select a saved search directly from the list,
+without opening the search panel.
+
+A search saved by a user is personal: set it as **Public** to share it, or to use it in a view.
+
+:::note
+
+A saved search is a convenience, not a security rule: users can remove the filter and see all the records
+their rights allow. To filter on the current user, see [views](/make/userinterface/views/home-page#displaying-a-filtered-list).
+
+:::
+
 Filters
 -------
 

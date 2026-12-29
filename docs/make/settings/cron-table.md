@@ -11,8 +11,42 @@ Introduction
 
 The Simplicité crontab (internal task scheduler) allow you to schedule executions of **objects' actions** of method type.
 
-> **Note**: You can choose which user will be processing the action, so you need to make sure this user is fully
-granted the involved business objects and actions
+Configuration
+-------------
+
+An entry of the cron table points to a **function**, which ties an action to a business object.
+The method of the action is called on an instance of the object with **no record loaded**: it has to search for the records it processes.
+An action of type **Hidden** is suited to tasks that users must not launch from a button.
+
+| Setting | Description |
+| ------- | ----------- |
+| Function | The function of the action to execute |
+| Cron expression | When to execute it, see [below](#cron-expressions) |
+| Run as | The user under whose rights the action is executed |
+| Unique | When the application runs on several nodes, only one of them executes the task |
+| Enabled | Disabled entries are not scheduled |
+| Number of async jobs | How much execution history is kept: `0` for none, a positive number of executions, a negative number of days |
+
+:::warning[Run as]
+
+When **Run as** is empty, the action is executed by the **system** account, which is only granted what it has been given:
+an action of your own module is not granted to it, and the task does not start
+(`Job user system not granted for action ... on object ...` in the logs).
+Choose a user who is granted the function and all the rights needed by the method.
+
+:::
+
+After creating or changing an entry, use the **Reload** action of the cron table so that the scheduler takes it into account.
+
+Checking an execution
+---------------------
+
+- The **Execute the task now** action runs the method immediately, with the rights of the **current user** (not those of **Run as**),
+  and does not create an execution trace.
+- Each scheduled execution is traced in the asynchronous jobs of the entry (unless the history is set to `0`), with its status.
+- The text returned by the method and the messages it logs are written in the logs.
+
+A job can be terminated without having done what you expect: check the returned message and the data, not only the status.
 
 Cron expressions
 ----------------

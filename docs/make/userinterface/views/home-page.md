@@ -48,3 +48,40 @@ How to create a home page?
 
 We recommend to use the **View editor**
 ![](img/home-page/homepage1.png)
+
+Displaying a filtered list
+--------------------------
+
+A view area of type search displays the list of a business object, optionally filtered by a
+[saved search](/make/userinterface/objectsrendering/searches).
+
+The **Additive SQL filter** of the area is added to the filter of the object. It is written in SQL, so it uses
+**column names** (physical names), not field names. It accepts tags which are substituted each time the list is displayed:
+
+| Tag | Replaced by |
+| --- | ----------- |
+| `[USERID]` | The ID of the current user, without quotes |
+| `[LOGIN]` | The login of the current user, between quotes |
+| `[NOW]` | The current date **and time** of the database |
+| `[NOW:n]` | The current date shifted by `n` days (`[NOW:0]` is today) |
+
+For instance, to list the validated orders to be delivered in the next seven days:
+
+```sql
+ord_status = 'V' and ord_delivery_date between [NOW:0] and [NOW:7]
+```
+
+To list the records owned by the current user:
+
+```sql
+ord_user_id = [USERID]
+```
+
+:::note
+
+These SQL tags differ from the tags of [expressions](/docs/core/expressions) and of the
+[search syntax](/docs/ui/search-syntax). For a date without time, use `[NOW:0]` rather than `[NOW]`.
+
+:::
+
+A view only **shows** a selection of records: it does not restrict the rights of the user on the object.

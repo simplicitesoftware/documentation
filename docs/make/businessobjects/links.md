@@ -15,6 +15,20 @@ Taking the example of the supplier and the product, there is 1 supplier for N pr
 
 This section presents what the Simplicité engine does with the configuration of objects, attributes and relationships.
 
+Many-to-many relationships
+--------------------------
+
+A foreign key holds **one** parent. When each side can have several records of the other (a supplier offers several
+products, a product is offered by several suppliers), create an **intermediate object** with two links, one to each side:
+
+- create both links **from** the intermediate object,
+- make both foreign keys **required** and part of its [functional key](/make/businessobjects/fields#functional-key),
+  so that the same pair cannot be recorded twice,
+- put on this object the data which only makes sense for the pair (for instance the purchase price of a product at a supplier).
+
+Each parent then shows the records of the intermediate object in a tab of its form.
+Users and groups are related in this way, through responsibilities.
+
 Foreign key
 -----------
 

@@ -58,6 +58,20 @@ The table below summarizes the **most common CRUD lifecycle**
 | Persistence operation | `create` \| `update` \| `delete` | The persistence operation itself | Create / Update / Delete |
 | Post-persist business rules | (`postCreate` \| `postUpdate` \| `postDelete`) → `postSave` | Right after persistence | Create / Update / Delete |
 
+:::tip[Refuse before the record is written]
+
+A rule that must block a save belongs to the validation phase (`preValidate`, `postValidate`).
+By default, each write is committed immediately: in `postCreate`, `postUpdate` or `postSave` the record is already
+in the database, and returning an error there informs the user but does not undo the write.
+
+The [`DIRECT_TRANSACTION`](/docs/core/system-parameters-list) system parameter (`no` by default) wraps the writes in a
+database transaction, which an error can roll back. Do not rely on it to enforce a business rule.
+
+Also note that calling `save()` from code only writes the record: call `validate()` first
+(or use `validateAndSave()` on a [BusinessObject](/docs/core/codexamples/businessobject-builder)) to apply the validation rules.
+
+:::
+
 The table below lists the **other commonly used hooks**
 
 | Phase | Hooks (typical order) | When it runs | Applies to |
@@ -189,8 +203,10 @@ public boolean isCreateEnable() {
         return "VALIDATED".equals(p.getStatus());
     return true;
 }
+```
 
 In this example, updates are permitted only when a specific field's value is true.
+
 ```simplicite-java
 @Override
 public boolean isUpdateEnable(String[] row) {
@@ -240,7 +256,7 @@ The `isPrintTemplateEnable` hook has a similar use as above right hooks but for 
 @Override
 public boolean isPrintTemplateEnable(String[] row, String printTemplateName) {
     // In this example the publication is allowed depending on the value of a given object field
-    if ("myPrintTemplate".equals(printtmpl))
+    if ("myPrintTemplate".equals(printTemplateName))
         return Tool.isTrue(row[getFieldIndex("objField1")]);
     return true;
 }
@@ -648,17 +664,15 @@ or just to prevent saving in some particular cases, etc.
 ```simplicite-java
 @Override
 public String postSave() {
-    // Update a data of a linked object after
-    if (getOldStatus() == "VALIDATED" && getStatus() == "DELIVERED") {
-        ObjectDB obj = getGrant().getTmpObject("MyLinkedObject");
-        synchronized (obj.getLock()) {
-            obj.select(getField("objMyLinkedObjectMyObjectId").getValue());
-            obj.getField("otherObjField1").setValue("value");
-            try {
-                new BusinessObjectTool(obj)/* or obj.getTool() in version 5+ */.validateAndSave();
-            } catch (SaveException|ValidateException e) {
-                AppLog.error(e, getGrant());
-            }
+    // Update a data of a linked object after a given transition
+    if ("VALIDATED".equals(getOldStatus()) && "DELIVERED".equals(getStatus())) {
+        String id = getFieldValue("objMyLinkedObjectMyObjectId");
+        try (BusinessObject linked = getGrant().getBusinessObject("MyLinkedObject")) {
+            linked.forUpdate(id)
+                .withValue("otherObjField1", "value")
+                .validateAndSave();
+        } catch (ValidateException | SaveException e) {
+            AppLog.error(e, getGrant());
         }
     }
     return super.postSave();

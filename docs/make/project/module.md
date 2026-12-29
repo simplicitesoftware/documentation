@@ -47,6 +47,29 @@ To create a Module, follow the steps below:
 | Compare with remote repository | Compare local configuration with a remote repository                                         |
 | ALTER DB history               | Retain relevant configuration items' old values during export                                |
 
+### Exporting and importing a module
+
+An export contains the configuration which belongs to the module: objects, fields, groups, functions, grants,
+domains, translations, datasets, etc. It does **not** contain the **records** of the business objects,
+unless a [dataset](/make/project/datasets) of the module carries them.
+
+**Users** and their **responsibilities** can also be exported from one instance to another: put them in a
+dedicated module. They are usually specific to each instance, so keeping them apart from the application module
+lets you choose where to import them. Import the application module first, as the responsibilities refer to its groups.
+
+The export actions store the result in the **File** field of the module, from which it can be downloaded.
+A new export replaces the previous one: keep a copy of the versions you want to be able to restore.
+
+Importing a module is reserved to users of the **ADMIN** and **DESIGNER** groups. To import on another instance,
+create a module with the same name, drop the file in the **File** field, save and click **Import module**.
+When **Settings** points to a URL or a Git repository, the import starts from there instead.
+
+After importing a module on an instance for the first time:
+
+1. associate the users with the groups of the module, or import the module which holds the users and responsibilities,
+2. import the data of its datasets, if any,
+3. clear the cache.
+
 ### Module filtering and default module
 
 The **Visible Modules** button in the platform's header: ![](img/module/header-button.png)
