@@ -1,8 +1,6 @@
 ---
 sidebar_position: 30
 title: A11y development
-unlisted: true
-slug: /unlisted/designer
 ---
 
 Create compliant applications with Simplicité
@@ -787,34 +785,6 @@ Long processes aren't compliant because the timeout restriction doesn't alow the
 | - | - | - | - |
 | Max duration (`pcs_max_duration`) | NC | **0** | |
 | Timeout alert Name (`pcs_alert_id.alt_name`) | NC | **empty** | |
-
-#### Activity
-
-| Field | Compliance | Value | Justification |
-| - | - | - | - |
-| _ (``) | __ | __ | __ |
-| _ (``) | __ | __ | __ |
-
-##### Activity link
-
-| Field | Compliance | Value | Justification |
-| - | - | - | - |
-| _ (``) | __ | __ | __ |
-| _ (``) | __ | __ | __ |
-
-#### State
-
-| Field | Compliance | Value | Justification |
-| - | - | - | - |
-| _ (``) | __ | __ | __ |
-| _ (``) | __ | __ | __ |
-
-##### State transition
-
-| Field | Compliance | Value | Justification |
-| - | - | - | - |
-| _ (``) | __ | __ | __ |
-| _ (``) | __ | __ | __ |
 
 Mandatory settings
 ------------------
