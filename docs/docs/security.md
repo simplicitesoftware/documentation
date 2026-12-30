@@ -400,7 +400,8 @@ The following example, that should be adapted to specific needs, does the follow
   - Adding `https://platform.simplicite.io` in the `connect-src` section for up-to-date platform version check
   - Adding `https://tile.openstreetmap.org` in the `img-src` section if using OpenStreetMaps maps
   - Adding `https://view.officeapps.live.com` in the `frame-src` section if using the Office documents previews
-  - Adding `https://fonts.googleapis.com` in the `style-src` section and `https://fonts.gstatic.com` in the `font-src` section if using Google Fonts&reg; fonts
+  - Adding `https://fonts.googleapis.com` in the `style-src` section and `https://fonts.gstatic.com`
+    in the `font-src` section if using Google Fonts&reg; fonts
   - etc.
 - A report-only CSP policy with a scripts nonce lists in the browser console what a stricter policy would block, without blocking anything
   (see [scripts nonce](#scripts-nonce) below)
@@ -453,7 +454,8 @@ of the report-only policy can replace the `script-src` of the enforced `Content-
 With a nonce, the browsers ignore `'unsafe-inline'`, so the following are blocked:
 
 - the inline event handlers (`onclick="..."`, `onchange="..."`, `onsubmit="..."`...) of the specific code, including the ones generated
-  by the deprecated `HTMLTool` methods taking a JavaScript statement (`openForm`, `submit` with an URL, `imageJS`, `textInput` and `textareaInput` with `onChange`)
+  by the deprecated `HTMLTool` methods taking a JavaScript statement (`openForm`, `submit` with an URL,
+  `imageJS`, `textInput` and `textareaInput` with `onChange`)
 - the links with a `javascript:` URL (`href="javascript:..."`)
 - the script tags written by hand, without the `HTMLTool` helpers
 
