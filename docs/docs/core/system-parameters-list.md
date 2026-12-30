@@ -817,14 +817,12 @@ User navigation history
 
 Display the home title
 
-`HTML_HEADERS`
+`HTTP_HEADERS`
 --------------
 
 ### Default value
 
-```json
-{}
-```
+See the [security guidelines](/docs/security#custom-http-headers).
 
 ### Description
 
@@ -837,6 +835,8 @@ Example:
 	...
 }
 ```
+
+See the [security guidelines](/docs/security#custom-http-headers), including the [scripts nonce](/docs/security#scripts-nonce).
 
 `HTTPCALL_TIMEOUT`
 ------------------

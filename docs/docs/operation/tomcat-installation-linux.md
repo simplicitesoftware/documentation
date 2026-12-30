@@ -314,6 +314,7 @@ server {
         #    add_header Access-Control-Allow-Credentials true always;
         #    Uncomment these 3 lines if you need to enable CSP and other security directives (make sure to add specific directives for external services your application may use e.g. Google Maps, ..)
         #    add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:" always;
+        #    (a CSP with a scripts nonce instead of 'unsafe-inline' must be set in the HTTP_HEADERS system parameter, not here: the nonce changes for each response)
         #    add_header X-Frame-Options SAMEORIGIN always;
         #    add_header X-XSS-Protection "1; mode=block" always;
         }
