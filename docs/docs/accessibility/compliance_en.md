@@ -382,11 +382,11 @@ entirely with the designer.
 | 12.10 | In each web page, are keyboard shortcuts using only a single key (upper- or lower-case letter, punctuation, number or symbol) controllable by the user? | <rgaa-na>**Not Applicable**</rgaa-na> | Core | The platform's shortcuts rely on key combinations. The only keys used on their own - `Esc`, `Enter`, `Tab` and arrow keys - are not printable characters and therefore fall outside the scope of this criterion. |
 | 12.11 | In each web page, is additional content appearing on hover, focus or activation of a user interface component reachable by keyboard, if necessary? | <rgaa-c>**Compliant**</rgaa-c> | Core | The only content concerned is tooltips in forms and lists, displayed when their triggering element receives focus. |
 
-### 13. Consultation <rgaa-nc>**Non-Compliant**</rgaa-nc> {#13-consultation}
+### 13. Consultation <rgaa-c>**Compliant**</rgaa-c> {#13-consultation}
 
 | Criterion | Title | Status | Scope | Justification |
 | --------- | ----- | ------ | ----- | ------------- |
-| 13.1 | For each web page, does the user have control over each time limit that changes content? | <rgaa-nc>**Non-Compliant**</rgaa-nc> | Core | The application session is subject to a time limit. The user is warned of the logout, but has no way to extend their session. |
+| 13.1 | For each web page, does the user have control over each time limit that changes content? | <rgaa-c>**Compliant**</rgaa-c> | Core | The application session is subject to a time limit. The user is warned of the logout, and can choose to extend their session. |
 | 13.2 | In each web page, opening a new window must not be triggered without user action. Is this rule followed? | <rgaa-c>**Compliant**</rgaa-c> | Core | No window or modal is opened other than through an explicit user action. |
 | 13.3 | In each web page, does each downloadable office document have, if necessary, an accessible version? | <rgaa-c>**Compliant**</rgaa-c> | Shared | Documents offered for download in an application are either uploaded by users or produced from templates defined by the designer. For template-based documents, the platform offers a system to make PDFs conform to PDF/UA standards (as well as assistance in verifying template conformity beforehand). For documents imported/uploaded by end users, the platform cannot offer or guarantee anything. |
 | 13.4 | For each office document with an accessible version, does that version provide the same information? | <rgaa-c>**Compliant**</rgaa-c> | Shared | If the document is a document created by the designer, respecting the conditions stated for the system to make it accessible, then the information is not degraded. |
