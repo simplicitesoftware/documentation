@@ -842,6 +842,7 @@ usage needs to be shortened, set these system parameters for the whole applicati
 | `USE_INDEX_SEARCH_SCANNER` | `no` | The QR code features are not compliant. |
 | `LOGON_OPTIONS` | `"animated": false` | Animation on the home page cannot be paused. |
 | `LIST_PAGINEBOTTOM` | `no` | Can be kept, but keeping only the top pagination bar (`LIST_PAGINETOP`) gives a simpler page structure. |
+| `SESSION_MAX_DURATION` | `20h` | Mandatory to respect the RGAA test 13.1.4 |
 
 Beyond these parameters, every feature marked **NC** in the [component guides](#component-guides) must
 be set to the value given in its row, whether or not users turn `a11y-mode` on.
