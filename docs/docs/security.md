@@ -400,6 +400,7 @@ The following example, that should be adapted to specific needs, does the follow
   - Adding `https://platform.simplicite.io` in the `connect-src` section for up-to-date platform version check
   - Adding `https://tile.openstreetmap.org` in the `img-src` section if using OpenStreetMaps maps
   - Adding `https://view.officeapps.live.com` in the `frame-src` section if using the Office documents previews
+  - Adding `https://fonts.googleapis.com` in the `style-src` section and `https://fonts.gstatic.com` in the `font-src` section if using Google Fonts&reg; fonts
   - etc.
 - STS should be set, 1 year is generally considered a good value
 - iframes limited to those of same origin (only needed if some custom components uses iframes, Simplicité itself does not use them)
